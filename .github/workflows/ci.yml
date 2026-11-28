@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Rust, integration, and documentation checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: always
+      PYTHONDONTWRITEBYTECODE: "1"
+      TASKAPP_BROWSER: chromium
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+        with:
+          toolchain: 1.100.0
+          components: clippy, rustfmt
+
+      - name: Cache Cargo build artifacts
+        uses: Swatinem/rust-cache@779680da715d629ac1d338a641029a2f4372abb5 # v2.8.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node for temporary documentation validators
+        uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.3.0
+        with:
+          node-version: 24
+
+      - name: Install temporary Markdown, Mermaid, and accessibility validators
+        run: >-
+          npm install --prefix "$RUNNER_TEMP/taskapp-docs-tools"
+          --no-save --no-package-lock --ignore-scripts
+          axe-core@4.14.1 markdownlint-cli2@0.24.2 mermaid@12.4.0
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Build
+        run: cargo build --locked
+
+      - name: Run unit tests
+        run: cargo test --locked
+
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.65.2 pypdf==7.2.0
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install --yes fonts-liberation
+
+      - name: Get the report compiler from the production image
+        run: |
+          docker create --name typst-ci ghcr.io/typst/typst:0.14.2
+          docker cp typst-ci:/bin/typst "$RUNNER_TEMP/typst"
+          docker rm typst-ci
+          chmod +x "$RUNNER_TEMP/typst"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/typst" --version
+
+      - name: Check account HTTP flows
+        run: python -B tests/accounts_http.py target/debug/taskapp
+
+      - name: Check batch, offline, charts, and exports in Chromium
+        env:
+          TASKAPP_AXE: ${{ runner.temp }}/taskapp-docs-tools/node_modules/axe-core/axe.min.js
+        run: python -B tests/task_batches.py target/debug/taskapp
+
+      - name: Check Markdown links and image references
+        run: python -B tests/verify_docs.py
+
+      - name: Lint GitHub Markdown
+        run: >-
+          "$RUNNER_TEMP/taskapp-docs-tools/node_modules/.bin/markdownlint-cli2"
+          README.md CHANGELOG.md SECURITY.md docs/arquitectura.md
+          docs/desarrollo.md docs/despliegue.md docs/usuarios.md
+
+      - name: Validate and render Mermaid diagrams
+        env:
+          TASKAPP_MERMAID_BUNDLE: ${{ runner.temp }}/taskapp-docs-tools/node_modules/mermaid/dist/mermaid.min.js
+        run: python -B tests/verify_mermaid.py

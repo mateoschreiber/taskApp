@@ -36,6 +36,10 @@ uv run --with playwright --with pypdf python -B tests/task_batches.py target/deb
 
 Para incluir la comprobación de accesibilidad de los formularios, instala `axe-core` en un directorio temporal y define `TASKAPP_AXE` con la ruta a su `axe.min.js` antes de ejecutar la suite. Estas herramientas son para desarrollo.
 
+## Documentación y CI
+
+`python -B tests/verify_docs.py` comprueba enlaces relativos, archivos, anclas locales, imágenes y bloques de código en el README y `docs/`. El workflow de GitHub Actions también ejecuta axe-core, Markdownlint y renderiza los diagramas Mermaid en Chromium. Instala esas herramientas en el directorio temporal del runner; no son dependencias de taskApp.
+
 ## Capturas y muestras
 
 La suite de lotes escribe capturas en `target/task-batch-evidence/`. Para preparar imágenes de publicación, usa una instancia aislada con la función `server` de la suite HTTP y datos ficticios. Inicia sesión en un contexto nuevo del navegador. Carga varias tiendas ficticias y tareas con fechas recientes, distintos trabajos y estados. Sustituye también los nombres y opciones del catálogo que se vean en pantalla.

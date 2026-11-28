@@ -1,18 +1,77 @@
-# ![Marca de taskApp](assets/icon-32.png) taskApp
+<div align="center">
+  <img src="assets/icon-180.png" width="72" height="72" alt="">
+  <h1>taskApp</h1>
+  <p><strong>La bitácora de trabajo de tus tiendas.</strong></p>
+  <p>Una PWA autohospedada para registrar tareas por sucursal, trabajar sin conexión y consultar informes de la jornada.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Rust-30363d?style=flat-square&logo=rust&logoColor=white" alt="Rust">
+    <img src="https://img.shields.io/badge/Axum-30363d?style=flat-square" alt="Axum">
+    <img src="https://img.shields.io/badge/SQLite-30363d?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+    <img src="https://img.shields.io/badge/Docker-30363d?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+    <img src="https://img.shields.io/badge/PWA-30363d?style=flat-square" alt="PWA">
+  </p>
+  <p><a href="#funciones">Funciones</a> · <a href="#galería">Galería</a> · <a href="#instalación-rápida">Instalación</a> · <a href="docs/usuarios.md">Usuarios</a> · <a href="docs/despliegue.md">Despliegue</a></p>
+</div>
 
-**La bitácora de trabajo de tus tiendas.**
+<p align="center">
+  <a href="docs/media/cover.png"><img src="docs/media/cover.png" alt="Panel Hoy de taskApp en escritorio y móvil, con sucursales y tareas ficticias" width="960" height="504"></a>
+</p>
 
-Registra lo que se hizo en cada sucursal, consulta lo que queda pendiente y comparte un informe de la jornada. taskApp es una aplicación de uso interno que instalas en tu propio servidor. Funciona en móvil y escritorio y permite seguir registrando tareas cuando se corta la conexión.
+taskApp es una herramienta de uso interno para equipos de tiendas. Se instala en un servidor propio, se usa desde el teléfono o la computadora y guarda los cambios pendientes en el dispositivo cuando no hay conexión.
 
-![Rust](https://img.shields.io/badge/Rust-30363d?style=flat-square)
-![Axum](https://img.shields.io/badge/Axum-30363d?style=flat-square)
-![SQLite](https://img.shields.io/badge/SQLite-30363d?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-30363d?style=flat-square)
-![PWA](https://img.shields.io/badge/PWA-30363d?style=flat-square)
+## Funciones
 
-[Instalar](#instalación-rápida) · [Registrar tareas](#registro-de-tareas) · [Gráficos e informes](#gráficos-e-informes) · [Trabajo sin conexión](#trabajo-sin-conexión) · [Arquitectura](#arquitectura)
+| Registro en sucursal | Consulta de la jornada |
+| --- | --- |
+| Crea tareas individuales o varios trabajos para una sucursal en un mismo envío. | Filtra por tienda y revisa el historial paginado. |
+| Completa cada tarea con su trabajo, intervención, estado y observaciones. | Explora cinco gráficos interactivos por fecha, tienda, estado, trabajo e intervención. |
+| Guarda cambios sin conexión y sincronízalos al volver a estar en línea. | Exporta la jornada a Excel o genera un informe PDF. |
+| Administra cuentas y permisos desde una instalación autohospedada. | Consulta una copia local limitada en el dispositivo. |
 
-![Vista Hoy en escritorio y móvil, con indicadores y tareas de sucursales ficticias](docs/media/cover.png)
+## Galería
+
+Las imágenes usan exclusivamente información ficticia. Abre una captura para ver su tamaño original.
+
+<details>
+<summary>Ver las 9 capturas del producto</summary>
+
+### Hoy · escritorio
+
+<a href="docs/media/desktop.png"><img src="docs/media/desktop.png" alt="Vista Hoy en escritorio con tareas de sucursales ficticias" width="900"></a>
+
+### Hoy · móvil
+
+<a href="docs/media/mobile.png"><img src="docs/media/mobile.png" alt="Vista Hoy en móvil con tareas de sucursales ficticias" width="390"></a>
+
+### Carga múltiple · escritorio
+
+<a href="docs/media/task-batch.png"><img src="docs/media/task-batch.png" alt="Formulario de dos tareas para una sucursal en escritorio" width="820"></a>
+
+### Carga múltiple · móvil
+
+<a href="docs/media/task-batch-mobile.png"><img src="docs/media/task-batch-mobile.png" alt="Formulario móvil completo con dos tareas, campos compartidos y botón de guardado" width="390"></a>
+
+### Gráficos · escritorio
+
+<a href="docs/media/charts-desktop.png"><img src="docs/media/charts-desktop.png" alt="Vista completa de analítica con los cinco gráficos y datos ficticios" width="900"></a>
+
+### Trabajo sin conexión · móvil
+
+<a href="docs/media/offline-mobile.png"><img src="docs/media/offline-mobile.png" alt="Vista móvil del dispositivo con dos tareas ficticias pendientes de sincronización" width="390"></a>
+
+### Administración de usuarios
+
+<a href="docs/media/users-desktop.png"><img src="docs/media/users-desktop.png" alt="Administración de cuentas con una cuenta de prueba ficticia" width="900"></a>
+
+### Informe PDF
+
+<a href="docs/media/report.png"><img src="docs/media/report.png" alt="Primera página del informe PDF de tareas con datos ficticios" width="480"></a>
+
+### Exportación Excel
+
+<a href="docs/media/excel.png"><img src="docs/media/excel.png" alt="Hoja Actividades en Excel con datos ficticios" width="900"></a>
+
+</details>
 
 ## Instalación rápida
 
@@ -24,50 +83,30 @@ cd taskApp
 docker compose up --build -d
 ```
 
-Entra en [taskApp local](http://127.0.0.1:8080). En un volumen nuevo de pruebas, el usuario y la contraseña iniciales son `admin`. El servicio local escucha solo en esta PC. Puedes definir `TASKAPP_PORT` en `.env` si el puerto 8080 está ocupado. SQLite guarda los datos en el volumen `tasks`, que persiste al recrear el contenedor.
+Abre [taskApp local](http://127.0.0.1:8080). En una base de prueba nueva, inicia sesión como `admin` con contraseña `admin`. El servicio local solo escucha en esta computadora. Si el puerto 8080 está ocupado, define `TASKAPP_PORT` en `.env`. SQLite guarda los datos en el volumen `tasks`, que persiste al recrear el contenedor.
 
-Para un servidor compartido, usa el [despliegue de producción](docs/despliegue.md#producción), con HTTPS y una contraseña propia.
+Para un servidor compartido, configura [HTTPS y el despliegue de producción](docs/despliegue.md#producción); cambia la contraseña inicial antes de usar datos de trabajo.
 
-## Registro de tareas
+## Registrar tareas
 
-En **Hoy** puedes ver los totales de la jornada, filtrar por tienda y abrir una tarea nueva con esa sucursal seleccionada. **Historial** muestra los registros del más reciente al más antiguo, con paginación y filtro por cuenta para el administrador.
+En **Nueva tarea**, elige una sucursal y completa los datos compartidos. Agrega bloques para registrar varios trabajos y guarda entre 1 y 100 tareas en un solo envío. El servidor valida todo el lote y lo guarda de manera atómica. Si se repite un envío después de una interrupción, no duplica las tareas.
 
-1. Selecciona una sucursal en **Nueva tarea**.
-2. Completa los datos generales. El formulario propone la fecha de Paraguay.
-3. Completa el trabajo, el tipo de intervención, el estado y las observaciones del primer bloque. Usa **Agregar otra tarea** para sumar bloques de la misma sucursal.
-4. Guarda el lote con un solo botón. Puedes registrar entre 1 y 100 tareas.
+**Hoy** presenta los registros de la jornada y permite filtrar por tienda. **Historial** lista las tareas de la más reciente a la más antigua, con paginación y filtro de cuenta para administración.
 
-El servidor valida todos los bloques y guarda el lote completo en una transacción SQLite. Cada tarea tiene su propio registro y comparte los datos generales del lote. Si se reintenta el mismo envío tras una interrupción, el servidor devuelve los registros ya creados. Los catálogos ofrecen sugerencias al escribir y permiten agregar valores propios.
+## Analítica e informes
 
-[Hoy en escritorio](docs/media/desktop.png) · [Hoy en móvil](docs/media/mobile.png) · [Formulario con dos tareas](docs/media/task-batch.png)
-
-## Gráficos e informes
-
-**Gráficos** resume el total de tareas, las tiendas con actividad y los recuentos por estado. Explora la evolución por fecha, las tiendas, los estados, los trabajos más frecuentes y los tipos de intervención. Selecciona una barra para abrir los registros que la componen. La evolución se agrupa por día, semana, mes o año según el período. Puedes consultar el mes en curso, los últimos 7 o 30 días o un rango propio. El administrador también puede filtrar por cuenta.
-
-![Gráficos en escritorio con evolución de tareas y distribución por estado, con datos ficticios](docs/media/charts-desktop.png)
-
-[Ver gráficos en móvil](docs/media/charts-mobile.png)
-
-Desde **Historial → Exportar**, elige el período y el formato. Ambos extremos del rango se incluyen. El administrador puede exportar todas las cuentas o una sola. En **Gráficos**, también puedes descargar en PDF el período consultado en línea si tiene actividad.
-
-| Formato | Contenido |
-| --- | --- |
-| [Excel · XLSX](docs/media/excel.png) | Hoja editable **Actividades** con encabezados, autofiltro y filas superiores inmovilizadas. |
-| [PDF · A4](docs/media/report.png) | Informe con período, responsable o equipo, fecha de generación, resumen ejecutivo, distribución por estado, registro y observaciones. |
+**Gráficos** ofrece rangos diarios, semanales, mensuales o anuales y permite abrir las tareas detrás de una barra. Desde **Historial → Exportar** puedes descargar una hoja editable de Excel o un informe PDF A4. El administrador puede incluir todas las cuentas o elegir una.
 
 ## Trabajo sin conexión
 
-Abre la app con conexión e inicia sesión antes de ir a tienda. La PWA guarda el catálogo y las tareas propias de los últimos 30 días. La copia se puede usar durante ocho horas desde su última actualización.
+Abre la aplicación e inicia sesión con conexión antes de ir a una tienda. La PWA conserva el catálogo y una copia limitada de las tareas propias de los últimos 30 días. Desde **Dispositivo** puedes registrar tareas y lotes; la cola se sincroniza cuando vuelve la conexión. El historial completo, las exportaciones y los datos de otras cuentas requieren conexión.
 
-- En **Dispositivo** puedes crear tareas, guardar lotes y editar registros disponibles en la copia. Los envíos pendientes se conservan por cuenta y se sincronizan con la app abierta al recuperar la conexión.
-- **Gráficos** consulta las tareas confirmadas que estén dentro del rango de la copia. El historial completo, las exportaciones y los datos de otras cuentas requieren conexión.
-- Puedes instalar la PWA desde el menú de Chromium o, en Safari para iPhone, desde **Compartir → Agregar a pantalla de inicio**.
-
-Consulta [Usuarios y permisos](docs/usuarios.md) para administrar cuentas, revisar quién puede ver los registros y preparar un navegador compartido.
+Consulta [Usuarios y permisos](docs/usuarios.md) para cuentas, recuperación y uso en navegadores compartidos.
 
 ## Arquitectura
 
-**Rust y Axum** sirven HTML con plantillas **Askama**. El navegador usa JavaScript nativo, un *Service Worker* para abrir las vistas offline e **IndexedDB** para la copia local y la cola. **SQLite** almacena las tareas, las cuentas y las sesiones. El servidor genera Excel con **rust_xlsxwriter** y PDF con **Typst**. Docker empaqueta la aplicación y sus herramientas de informes.
+Rust y Axum sirven HTML renderizado con Askama. JavaScript nativo, un *Service Worker* e IndexedDB proporcionan la PWA y la cola local. SQLite guarda tareas, cuentas y sesiones. El servidor genera Excel con `rust_xlsxwriter` y PDF con Typst.
 
-[Diagrama y arquitectura](docs/arquitectura.md) · [Despliegue y respaldos](docs/despliegue.md) · [Desarrollo y pruebas](docs/desarrollo.md) · [Cambios](CHANGELOG.md) · [Seguridad](SECURITY.md)
+[Arquitectura y diagrama](docs/arquitectura.md) · [Despliegue y respaldos](docs/despliegue.md) · [Desarrollo y pruebas](docs/desarrollo.md) · [Cambios](CHANGELOG.md) · [Seguridad](SECURITY.md)
+
+taskApp es un repositorio público sin una licencia general identificada; su uso descrito es interno. La publicación del código no concede por sí sola una licencia de uso, modificación o distribución.
